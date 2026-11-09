@@ -1,136 +1,107 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import mailImage from "../assets/Mail.svg";
-import contactImage from "../assets/Contact.svg";
-import locationImage from "../assets/Loacation.svg";
-import FacebookIcon from "../assets/facebook.svg";
-import InstagramIcon from "../assets/instagram.svg";
-import YoutubeIcon from "../assets/youtube.svg";
-import WhatsappIcon from "../assets/whatsapp.svg";
+import skcLogo from "../assets/skc-logo.png";
+import { BUSINESS } from "../data/site.js";
+import SocialLinks from "./ui/SocialLinks.jsx";
+import { PhoneIcon, MailIcon, MapPinIcon, CheckIcon } from "./ui/Icons.jsx";
+import "./Footer.css";
+
+const LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About Us" },
+  { to: "/menu", label: "Our Menu" },
+  { to: "/reviews", label: "Testimonials" },
+  { to: "/contact", label: "Contact" },
+];
+
+const SERVICES = [
+  "Wedding Catering",
+  "Religious Ceremonies",
+  "Housewarming Events",
+  "Corporate Events",
+  "Custom Menu Planning",
+];
 
 export default function Footer() {
   return (
-    <footer className="contact-footer">
-      <div className="footer-content">
-        {/* Company Info Column */}
-        <div className="footer-column company-info">
-          <div className="footer-logo-section">
-            <div className="footer-om-logo">
-              <span className="om-symbol">ॐ</span>
-            </div>
-            <div>
-              <h3 className="footer-company-name">SRIVATSASA & KOUNDINYA CATERERS</h3>
-              <p className="footer-tagline">100% Pure Vegetarian</p>
-            </div>
-          </div>
-          
-          {/* Follow Us Section - Mobile */}
-          <div className="footer-follow-section">
-            <h4 className="footer-follow-title">Follow Us</h4>
-            <p className="footer-follow-description">
-              Stay connected for updates, recipes, and special offers
-            </p>
-          </div>
-          
-          <div className="footer-social-icons">
-            <a 
-              href="https://www.facebook.com/share/17aTz1EQY4/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="footer-social-icon" 
-              aria-label="Facebook"
-            >
-              <img src={FacebookIcon} alt="Facebook" />
-            </a>
+    <footer className="ft">
+      <span className="edge-scallop edge-scallop--top" style={{ "--edge": "var(--maroon-900)" }} />
 
-            <a 
-              href="https://www.instagram.com/srivatsasakoundinyacaterers?igsh=ZG11MnFlYWlpYjNk" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="footer-social-icon" 
-              aria-label="Instagram"
-            >
-              <img src={InstagramIcon} alt="Instagram" />
-            </a>
-
-            <a 
-              href="https://youtube.com/@rajendraprasadtelidevara8770?si=Yj4j68y3xfDfD7kq" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="footer-social-icon" 
-              aria-label="YouTube"
-            >
-              <img src={YoutubeIcon} alt="YouTube" />
-            </a>
-
-            <a href="#" className="footer-social-icon" aria-label="WhatsApp">
-              <img src={WhatsappIcon} alt="WhatsApp" />
-            </a>
-          </div>
+      <div className="wrap ft__grid">
+        {/* Brand */}
+        <div className="ft__brand">
+          <Link to="/" className="ft__logo-link">
+            <img src={skcLogo} alt="" className="ft__logo" />
+            <span>
+              <strong>Srivatsasa &amp; Koundinya Caterers</strong>
+              <em>{BUSINESS.tagline}</em>
+            </span>
+          </Link>
+          <p className="ft__about">
+            Authentic Telugu Brahmin satvik cuisine for weddings, ceremonies and
+            celebrations across Hyderabad — since {BUSINESS.since}.
+          </p>
+          <SocialLinks />
         </div>
 
-        {/* Quick Links Column */}
-        <div className="footer-column">
-          <h4 className="footer-column-title">QuickLinks</h4>
-          <ul className="footer-links">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/menu">Our Menu</Link></li>
-            <li><Link to="/reviews">Testimonials</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+        {/* Quick links */}
+        <nav className="ft__col" aria-label="Footer">
+          <h4>Quick Links</h4>
+          <ul>
+            {LINKS.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Services */}
+        <div className="ft__col">
+          <h4>Our Services</h4>
+          <ul className="ft__services">
+            {SERVICES.map((s) => (
+              <li key={s}>
+                <CheckIcon /> {s}
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Our Services Column */}
-        <div className="footer-column">
-          <h4 className="footer-column-title">Our Services</h4>
-          <ul className="footer-services">
-            <li><span className="service-checkmark">✓</span> Wedding Catering</li>
-            <li><span className="service-checkmark">✓</span> Religious Ceremonies</li>
-            <li><span className="service-checkmark">✓</span> Housewarming Events</li>
-            <li><span className="service-checkmark">✓</span> Corporate Events</li>
-            <li><span className="service-checkmark">✓</span> Custom Menu Planning</li>
+        {/* Contact */}
+        <div className="ft__col">
+          <h4>Reach Us</h4>
+          <ul className="ft__contact">
+            <li>
+              <MapPinIcon />
+              <a href={BUSINESS.mapsLink} target="_blank" rel="noopener noreferrer">
+                {BUSINESS.address}
+              </a>
+            </li>
+            <li>
+              <PhoneIcon />
+              <span>
+                {BUSINESS.phones.map((p) => (
+                  <a key={p.href} href={p.href}>{p.display}</a>
+                ))}
+              </span>
+            </li>
+            <li>
+              <MailIcon />
+              <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+            </li>
           </ul>
-        </div>
-
-        {/* Contact Info Column */}
-        <div className="footer-contact-info">
-          <p className="contact-item">
-            <img src={locationImage} alt="Location" />
-            <a 
-              href="https://www.google.com/maps?q=17.3201111,78.5798334"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="location-link"
-            >
-              Padmavathi Nagar Bank Colony, Plot No 115, Vanasthalipuram Rd, Vanasthalipuram, Hyderabad, Telangana 500070
-            </a>
-          </p>
-
-          <p className="contact-item">
-            <img src={contactImage} alt="Phone" />
-            <a href="tel:+919866525102">+91 9866525102</a>
-          </p>
-
-          <p className="contact-item">
-            <img src={mailImage} alt="Email" />
-            <a href="mailto:pujyasri1989cya@gmail.com">pujyasri1989cya@gmail.com</a>
-          </p>
         </div>
       </div>
 
-      {/* Bottom Footer */}
-      <div className="footer-bottom">
-        <div className="footer-bottom-content">
-          <p className="copyright">© 2024 Shubham Catering. All rights reserved.</p>
-          <div className="footer-bottom-links">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Refund Policy</a>
-          </div>
+      <div className="ft__bottom">
+        <div className="wrap ft__bottom-inner">
+          <p>
+            © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
+          </p>
+          <p className="ft__made">Cooked with devotion · Served with love</p>
         </div>
       </div>
     </footer>
   );
 }
-

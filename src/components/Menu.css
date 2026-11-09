@@ -1,0 +1,389 @@
+/* ======================================================
+   MENU SECTION
+   ====================================================== */
+
+.skm {
+  position: relative;
+  background: var(--cream-50);
+  padding: 88px 0;
+}
+
+.skm-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skm-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.skm-head .sh {
+  margin-bottom: 28px;
+}
+
+/* ---------- Tabs ---------- */
+
+.skm-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  max-width: 100%;
+}
+
+.skm-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skm-tab:hover {
+  color: var(--maroon-700);
+}
+
+.skm-tab.is-active {
+  background: var(--maroon-700);
+  color: var(--cream-50);
+  box-shadow: 0 8px 18px -8px rgba(122, 16, 32, 0.7);
+}
+
+.skm-tab:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+/* ---------- Grid & cards ---------- */
+
+.skm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  animation: skm-fade 0.35s ease;
+}
+
+@keyframes skm-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.skm-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skm-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.skm-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--cream-200);
+  overflow: hidden;
+}
+
+.skm-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.skm-card:hover .skm-card__media img {
+  transform: scale(1.07);
+}
+
+.skm-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(61, 7, 16, 0.85) 0%, rgba(61, 7, 16, 0) 58%);
+  pointer-events: none;
+}
+
+.skm-card--skeleton .skm-card__media::after {
+  display: none;
+}
+
+.skm-card__title {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cream-50);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.skm-card__title::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--gold-400);
+}
+
+.skm-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 22px 18px;
+}
+
+.skm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.skm-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.skm-list__item + .skm-list__item {
+  border-top: 1px dashed rgba(122, 16, 32, 0.1);
+}
+
+.skm-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(79, 138, 58, 0.14);
+  color: var(--leaf-700);
+}
+
+.skm-check svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+.skm-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.skm-more {
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.skm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--maroon-700);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skm-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.skm-link:hover {
+  color: var(--gold-600);
+}
+
+.skm-link:hover svg {
+  transform: translateX(3px);
+}
+
+.skm-empty {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 40px 0;
+}
+
+/* ---------- Skeleton ---------- */
+
+.skm-card--skeleton:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.skm-line {
+  height: 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+.skm-line--title {
+  width: 60%;
+  height: 20px;
+  margin-top: 0;
+}
+
+/* ---------- Complementary note ---------- */
+
+.skm-note {
+  position: relative;
+  overflow: hidden;
+  margin-top: 56px;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--cream-100);
+  background-image: var(--pattern-light);
+  border: 1px solid rgba(201, 150, 43, 0.45);
+  text-align: center;
+}
+
+.skm-note__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 900px;
+  text-align: left;
+}
+
+.skm-note__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.skm-note__list li + li {
+  margin-top: 14px;
+}
+
+.skm-sparkle {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--gold-500);
+}
+
+.skm-cta {
+  margin-top: 28px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .skm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skm {
+    padding: 60px 0;
+  }
+
+  .skm-wrap {
+    padding: 0 16px;
+  }
+
+  .skm-head {
+    margin-bottom: 32px;
+  }
+
+  .skm-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .skm-tab {
+    padding: 11px 8px;
+    font-size: 14px;
+  }
+
+  .skm-tab__suffix {
+    display: none;
+  }
+
+  .skm-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .skm-card__title {
+    font-size: 21px;
+  }
+
+  .skm-card__body {
+    padding: 16px 18px;
+  }
+
+  .skm-list__item {
+    font-size: 14.5px;
+  }
+
+  .skm-note {
+    margin-top: 36px;
+    padding: 24px 18px;
+  }
+
+  .skm-note__list li {
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .skm-cta {
+    width: 100%;
+    white-space: normal;
+  }
+}

@@ -1,57 +1,38 @@
-
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { submitEnquiry } from "../api/enquiry";
+import { BUSINESS } from "../data/site.js";
+import SectionHeading from "./ui/SectionHeading.jsx";
+import SocialLinks from "./ui/SocialLinks.jsx";
+import { PhoneIcon, MailIcon, MapPinIcon, ClockIcon, SendIcon } from "./ui/Icons.jsx";
+import "./Contact.css";
 
-import mailImage from "../assets/Mail.svg";
-import clockImage from "../assets/Clock.svg";
-import contactImage from "../assets/Contact.svg";
-import locationImage from "../assets/Loacation.svg";
-import FacebookIcon from "../assets/facebook.svg";
-import InstagramIcon from "../assets/instagram.svg";
-import YoutubeIcon from "../assets/youtube.svg";
-import WhatsappIcon from "../assets/whatsapp.svg";
-import message from "../assets/Message.svg";
+const EMPTY = { name: "", email: "", phone: "", subject: "", message: "" };
+
+const FIELDS = [
+  { name: "name", label: "Your Name", type: "text", placeholder: "Enter your name", autoComplete: "name" },
+  { name: "email", label: "Email", type: "email", placeholder: "your.email@example.com", autoComplete: "email" },
+  { name: "phone", label: "Phone", type: "tel", placeholder: "+91 98765 43210", autoComplete: "tel" },
+  { name: "subject", label: "Subject", type: "text", placeholder: "Wedding, housewarming, puja…" },
+];
 
 export default function Contact() {
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: ""
-  });
-
+  const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState({ type: "", message: "" });
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  const handleChange = (e) =>
+    setFormData((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setStatus({ type: "", message: "" });
-    console.log("submit fired", formData);
-
     try {
       await submitEnquiry({ ...formData, source: "skconline.in" });
-      setStatus({ type: "success", message: "Enquiry submitted successfully!" });
+      setStatus({ type: "success", message: "Thank you! Your enquiry has been sent — we'll get back to you soon." });
       toast.success("Message sent successfully 📩");
-
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: ""
-      });
-
+      setFormData(EMPTY);
     } catch (err) {
       const errorMessage = err?.message || "Something went wrong.";
       setStatus({ type: "error", message: errorMessage });
@@ -62,231 +43,128 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="container-max">
+    <section id="contact" className="ct">
+      <div className="wrap">
+        <SectionHeading
+          eyebrow="Contact Us"
+          title="Get in Touch"
+          lead="We're here to answer your questions and help plan your perfect event."
+        />
 
-        {/* Header Section */}
-        <div className="contact-header">
-          <button className="contact-us-badge">CONTACT US</button>
-          <h1 className="contact-title">Get in Touch</h1>
-          <p className="contact-tagline">
-            We're here to answer your questions and help plan your perfect event.
-          </p>
-        </div>
+        <div className="ct-grid">
+          {/* Info card */}
+          <aside className="ct-info">
+            <h3 className="ct-info__title">Contact Information</h3>
 
-        <div className="contact-content-wrapper">
+            <ul className="ct-info__list">
+              <li>
+                <span className="ct-info__icon"><PhoneIcon /></span>
+                <div>
+                  <h4>Phone Number</h4>
+                  {BUSINESS.phones.map((p) => (
+                    <a key={p.href} href={p.href}>{p.display}</a>
+                  ))}
+                </div>
+              </li>
+              <li>
+                <span className="ct-info__icon"><MailIcon /></span>
+                <div>
+                  <h4>Email Address</h4>
+                  <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+                </div>
+              </li>
+              <li>
+                <span className="ct-info__icon"><MapPinIcon /></span>
+                <div>
+                  <h4>Office Address</h4>
+                  <a href={BUSINESS.mapsLink} target="_blank" rel="noopener noreferrer">
+                    {BUSINESS.address}
+                  </a>
+                </div>
+              </li>
+              <li>
+                <span className="ct-info__icon"><ClockIcon /></span>
+                <div>
+                  <h4>Working Hours</h4>
+                  {BUSINESS.hours.map((h) => (
+                    <p key={h.days}>
+                      {h.days}: {h.time}
+                    </p>
+                  ))}
+                  <p className="ct-info__note">Available 24/7 for bookings</p>
+                </div>
+              </li>
+            </ul>
 
-          {/* Left Column */}
-          <div className="contact-info-column">
-            <h2 className="section-title">Contact Information</h2>
-
-            <div className="contact-info-item">
-              <div className="contact-icon clock-icon">
-                <img src={contactImage} alt="Phone" className="contact-icon-img" />
-              </div>
-              <div className="contact-details">
-                <h4 className="contact-item-heading">Phone Number</h4>
-                <a href="tel:+919866525102" className="contact-link">+91 9866525102</a>
-                <a href="tel:+919390015302" className="contact-link">+91 9390015302</a>
-              </div>
+            <div className="ct-info__follow">
+              <h4>Follow Us</h4>
+              <p>Stay connected for updates, recipes, and special offers</p>
+              <SocialLinks className="social-links--dark" />
             </div>
+          </aside>
 
-            <div className="contact-info-item">
-              <div className="contact-icon clock-icon">
-                <img src={mailImage} alt="Email" className="contact-icon-img" />
-              </div>
-              <div className="contact-details">
-                <h4 className="contact-item-heading">Email Address</h4>
-                <a href="mailto:pujyasri1989cya@gmail.com" className="contact-link">
-                  pujyasri1989cya@gmail.com
-                </a>
-              </div>
-            </div>
+          {/* Form card */}
+          <div className="ct-form-card">
+            <h3 className="ct-form-card__title">Send Us a Message</h3>
+            <p className="ct-form-card__sub">
+              Tell us about your occasion and guest count — we'll suggest the perfect menu.
+            </p>
 
-            <div className="contact-info-item">
-              <div className="contact-icon clock-icon">
-                <img src={locationImage} alt="Address" className="location-icon-img" />
-              </div>
-              <div className="contact-details">
-                <h4 className="contact-item-heading">Office Address</h4>
-                <p className="contact-text">
-                  Padmavathi Nagar Bank Colony, Plot No 115,
-                  Vanasthalipuram Rd, Hyderabad, Telangana 500070
-                </p>
-              </div>
-            </div>
-
-            <div className="contact-info-item">
-              <div className="contact-icon clock-icon">
-                <img src={clockImage} alt="Working Hours" className="contact-icon-img" />
-              </div>
-              <div className="contact-details">
-                <h4 className="contact-item-heading">Working Hours</h4>
-                <p className="contact-text">
-                  Monday - Saturday: 8:00 AM - 8:00 PM<br />
-                  Sunday: 9:00 AM - 6:00 PM
-                </p>
-                <p className="contact-note">Available 24/7 for bookings</p>
-              </div>
-            </div>
-
-            <div className="follow-us-box">
-              <h3 className="follow-us-title">Follow Us</h3>
-              <p className="follow-us-text">
-                Stay connected for updates, recipes, and special offers
-              </p>
-              <div className="social-icons">
-                <a
-                  href="https://www.facebook.com/share/17aTz1EQY4/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon"
-                  aria-label="Facebook"
-                >
-                  <img src={FacebookIcon} alt="Facebook" />
-                </a>
-                <a
-                  href="https://www.instagram.com/srivatsasakoundinyacaterers?igsh=ZG11MnFlYWlpYjNk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon"
-                  aria-label="Instagram"
-                >
-                  <img src={InstagramIcon} alt="Instagram" />
-                </a>
-                <a
-                  href="https://youtube.com/@rajendraprasadtelidevara8770?si=Yj4j68y3xfDfD7kq"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon"
-                  aria-label="YouTube"
-                >
-                  <img src={YoutubeIcon} alt="YouTube" />
-                </a>
-                <a
-                  href="#"
-                  className="social-icon"
-                  aria-label="WhatsApp"
-                >
-                  <img src={WhatsappIcon} alt="WhatsApp" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column – FORM */}
-          <div className="contact-form-column">
-            <h2 className="section-title">Send Us a Message</h2>
-
-            <form className="contact-form" onSubmit={handleSubmit}>
-
-              <div className="form-group">
-                <label className="form-label">
-                  Your Name <span className="required">*</span>
+            <form className="ct-form" onSubmit={handleSubmit}>
+              {FIELDS.map((f) => (
+                <label key={f.name} className="ct-field">
+                  <span className="ct-field__label">
+                    {f.label} <em>*</em>
+                  </span>
+                  <input
+                    type={f.type}
+                    name={f.name}
+                    placeholder={f.placeholder}
+                    autoComplete={f.autoComplete}
+                    value={formData[f.name]}
+                    onChange={handleChange}
+                    required
+                  />
                 </label>
-                <input
-                  type="text"
-                  name="name"
-                  className="form-input"
-                  placeholder="Enter your name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
+              ))}
 
-              <div className="form-group">
-                <label className="form-label">
-                  Email <span className="required">*</span>
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  className="form-input"
-                  placeholder="your.email@example.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">
-                  Phone <span className="required">*</span>
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  className="form-input"
-                  placeholder="+91 98765 43210"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">
-                  Subject <span className="required">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="subject"
-                  className="form-input"
-                  placeholder="How can we help you?"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">
-                  Message <span className="required">*</span>
-                </label>
+              <label className="ct-field ct-field--full">
+                <span className="ct-field__label">
+                  Message <em>*</em>
+                </span>
                 <textarea
                   name="message"
-                  className="form-textarea"
                   rows="5"
-                  placeholder="Tell us about your requirements..."
+                  placeholder="Tell us about your requirements…"
                   value={formData.message}
                   onChange={handleChange}
                   required
                 />
+              </label>
+
+              <div className="ct-field--full">
+                <button type="submit" className="btn btn--primary ct-submit" disabled={loading}>
+                  <SendIcon />
+                  {loading ? "Sending…" : "Send Message"}
+                </button>
+                {status.message && (
+                  <p className={`ct-status ct-status--${status.type}`} role="status">
+                    {status.message}
+                  </p>
+                )}
               </div>
-
-              <button type="submit" className="submit-button" disabled={loading}>
-                <img src={message} alt="Message" />
-                <span className="submit-text">
-                  {loading ? "Sending..." : "Send Message"}
-                </span>
-              </button>
-
-              {status.message && (
-                <p
-                  className="form-status-message"
-                  style={{ color: status.type === "success" ? "green" : "red" }}
-                >
-                  {status.message}
-                </p>
-              )}
-
             </form>
           </div>
         </div>
 
-        {/* Map */}
-        <div className="map-section">
+        <div className="ct-map">
           <iframe
-            src="https://www.google.com/maps?q=17.320647,78.580989&z=17&output=embed"
-            width="100%"
-            height="450"
-            style={{ border: 0, borderRadius: "12px" }}
+            src={BUSINESS.mapsEmbed}
             loading="lazy"
-            title="Location Map"
-          ></iframe>
+            title="SKC Caterers location map"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
-
       </div>
     </section>
   );

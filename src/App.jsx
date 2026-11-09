@@ -12,7 +12,7 @@ import Contact from "./components/Contact";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="app-shell">
       {/* Header - Shows on all pages */}
       <Header />
 
@@ -22,24 +22,24 @@ export default function App() {
         toastOptions={{
           duration: 4000,
           style: {
-            background: '#fff',
-            color: '#333',
+            background: '#fffaf1',
+            color: '#3a2418',
             borderRadius: '12px',
             boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15)',
             padding: '16px 20px',
             fontSize: '15px',
             fontFamily: "'Inter', sans-serif",
-            border: '1px solid rgba(0, 0, 0, 0.08)',
+            border: '1px solid rgba(122, 16, 32, 0.15)',
           },
           success: {
             iconTheme: {
-              primary: '#10b981',
+              primary: '#4f8a3a',
               secondary: '#fff',
             },
             style: {
-              background: '#f0fdf4',
-              color: '#166534',
-              border: '1px solid #86efac',
+              background: '#f3f8ee',
+              color: '#2f5e2a',
+              border: '1px solid #b8d9a4',
             },
           },
           error: {
@@ -57,6 +57,7 @@ export default function App() {
       />
 
       {/* Routes */}
+      <main>
       <Routes>
         {/* Home Page - Shows all sections (Hero, Menu, Reviews, Heritage, Contact) */}
         <Route path="/" element={<HomePage />} />
@@ -68,6 +69,7 @@ export default function App() {
         <Route path="/heritage" element={<Heritage />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+      </main>
 
       {/* Footer - Shows on all pages */}
       <Footer />

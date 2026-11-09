@@ -1,420 +1,127 @@
-// // src/components/Header.jsx
-// import React, { useState } from "react";
-// import { Link, NavLink, useNavigate } from "react-router-dom";
-// import contactImage from "../assets/Contact.svg";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import skcLogo from "../assets/skc-logo.png";
+import { BUSINESS, scrollToSection } from "../data/site.js";
+import { PhoneIcon, MenuIcon, CloseIcon, LeafIcon, MailIcon } from "./ui/Icons.jsx";
+import "./Header.css";
 
-// export default function Header() {
-//   const navigate = useNavigate();
-//   const [menuOpen, setMenuOpen] = useState(false);
-
-//   return (
-//     <header className="site-header">
-//       <div className="container-max">
-//         <div className="flex items-center justify-between px-4 sm:px-6 py-4">
-
-//           {/* ================= LOGO ================= */}
-//           <Link to="/" className="flex items-center space-x-3">
-//             <div className="om-logo">
-//               <span className="om-symbol">ॐ</span>
-//             </div>
-
-//             <div>
-//               <h1 className="text-lg sm:text-xl font-playfair font-bold text-[#7a0d14] tracking-tight">
-//                 SRIVATSASA &amp; KOWNDINYA CATERERS
-//               </h1>
-//               <p className="text-xs text-gray-600 mt-0.5 font-inter">
-//                 100% Pure Vegetarian
-//               </p>
-//             </div>
-//           </Link>
-
-//           {/* ================= DESKTOP NAV ================= */}
-//           <nav className="hidden md:flex items-center space-x-6">
-//             {["/", "/menu", "/about", "/reviews", "/contact"].map((path, i) => {
-//               const labels = ["Home", "Menu", "About Us", "Reviews", "Contact"];
-//               return (
-//                 <NavLink
-//                   key={path}
-//                   to={path}
-//                   end={path === "/"}
-//                   className={({ isActive }) =>
-//                     `text-sm font-medium pb-1 transition ${
-//                       isActive
-//                         ? "text-[#7a0d14] border-b-2 border-[#b97a20]"
-//                         : "text-gray-700 hover:text-[#7a0d14]"
-//                     }`
-//                   }
-//                 >
-//                   {labels[i]}
-//                 </NavLink>
-//               );
-//             })}
-//           </nav>
-
-//           {/* ================= DESKTOP CTA ================= */}
-//           <div className="hidden md:block">
-//             <button
-//               className="header-book-btn"
-//               onClick={() => navigate("/contact")}
-//               aria-label="Enquire Now"
-//             >
-//               <span>Enquire Now</span>
-//               <img
-//                 src={contactImage}
-//                 alt="Phone"
-//                 style={{
-//                   width: "16px",
-//                   height: "16px",
-//                   filter: "brightness(0) invert(1)",
-//                   marginLeft: "4px",
-//                 }}
-//               />
-//             </button>
-//           </div>
-
-//           {/* ================= MOBILE HAMBURGER ================= */}
-//           <button
-//             className="md:hidden hamburger-btn"
-//             aria-label="Toggle Menu"
-//             onClick={() => setMenuOpen(!menuOpen)}
-//           >
-//             <span />
-//             <span />
-//             <span />
-//           </button>
-//         </div>
-
-//         {/* ================= MOBILE MENU ================= */}
-//         {menuOpen && (
-//           <div className="mobile-menu md:hidden">
-//             <NavLink to="/" onClick={() => setMenuOpen(false)}>Home</NavLink>
-//             <NavLink to="/menu" onClick={() => setMenuOpen(false)}>Menu</NavLink>
-//             <NavLink to="/about" onClick={() => setMenuOpen(false)}>About Us</NavLink>
-//             <NavLink to="/reviews" onClick={() => setMenuOpen(false)}>Reviews</NavLink>
-//             <NavLink to="/contact" onClick={() => setMenuOpen(false)}>Contact</NavLink>
-
-//             <button
-//               className="header-book-btn mt-2"
-//               onClick={() => {
-//                 setMenuOpen(false);
-//                 navigate("/contact");
-//               }}
-//             >
-//               Enquire Now
-//             </button>
-//           </div>
-//         )}
-//       </div>
-//     </header>
-//   );
-// }
-// src/components/Header.jsx
-// import React, { useState } from "react";
-// import { Link, NavLink, useNavigate } from "react-router-dom";
-// import contactImage from "../assets/Contact.svg";
-
-// export default function Header() {
-//   const navigate = useNavigate();
-//   const [menuOpen, setMenuOpen] = useState(false);
-
-//   return (
-//     <header className="site-header">
-//       <div className="container-max relative"> {/* Relative added here to anchor the menu */}
-//         <div className="flex items-center justify-between px-4 sm:px-6 py-4">
-
-//           {/* ================= LOGO ================= */}
-//           <Link to="/" className="flex items-center space-x-3">
-//             <div className="om-logo">
-//               <span className="om-symbol">ॐ</span>
-//             </div>
-
-//             <div>
-//               <h1 className="text-lg sm:text-xl font-playfair font-bold text-[#7a0d14] tracking-tight">
-//                 SRIVATSASA &amp; KOWNDINYA CATERERS
-//               </h1>
-//               <p className="text-xs text-gray-600 mt-0.5 font-inter">
-//                 100% Pure Vegetarian
-//               </p>
-//             </div>
-//           </Link>
-
-//           {/* ================= DESKTOP NAV ================= */}
-//           <nav className="hidden md:flex items-center space-x-6">
-//             {["/", "/menu", "/about", "/reviews", "/contact"].map((path, i) => {
-//               const labels = ["Home", "Menu", "About Us", "Reviews", "Contact"];
-//               return (
-//                 <NavLink
-//                   key={path}
-//                   to={path}
-//                   end={path === "/"}
-//                   className={({ isActive }) =>
-//                     `text-sm font-medium pb-1 transition ${
-//                       isActive
-//                         ? "text-[#7a0d14] border-b-2 border-[#b97a20]"
-//                         : "text-gray-700 hover:text-[#7a0d14]"
-//                     }`
-//                   }
-//                 >
-//                   {labels[i]}
-//                 </NavLink>
-//               );
-//             })}
-//           </nav>
-
-//           {/* ================= DESKTOP CTA ================= */}
-//           <div className="hidden md:block">
-//             <button
-//               className="header-book-btn"
-//               onClick={() => navigate("/contact")}
-//               aria-label="Enquire Now"
-//             >
-//               <span>Enquire Now</span>
-//               <img
-//                 src={contactImage}
-//                 alt="Phone"
-//                 style={{
-//                   width: "16px",
-//                   height: "16px",
-//                   filter: "brightness(0) invert(1)",
-//                   marginLeft: "4px",
-//                 }}
-//               />
-//             </button>
-//           </div>
-
-//           {/* ================= MOBILE HAMBURGER ================= */}
-//           <button
-//             className={`md:hidden hamburger-btn ${menuOpen ? 'active' : ''}`}
-//             aria-label="Toggle Menu"
-//             onClick={() => setMenuOpen(!menuOpen)}
-//           >
-//             <span />
-//             <span />
-//             <span />
-//           </button>
-//         </div>
-
-//         {/* ================= MOBILE MENU (Floating Box) ================= */}
-//         {/* Is open toggle handling with absolute positioning in CSS */}
-//         {menuOpen && (
-//           <div className="mobile-menu md:hidden">
-//             <NavLink to="/" onClick={() => setMenuOpen(false)}>Home</NavLink>
-//             <NavLink to="/menu" onClick={() => setMenuOpen(false)}>Menu</NavLink>
-//             <NavLink to="/about" onClick={() => setMenuOpen(false)}>About Us</NavLink>
-//             <NavLink to="/reviews" onClick={() => setMenuOpen(false)}>Reviews</NavLink>
-//             <NavLink to="/contact" onClick={() => setMenuOpen(false)}>Contact</NavLink>
-
-           
-//           </div>
-//         )}
-//       </div>
-//     </header>
-//   );
-// }
-// src/components/Header.jsx
-import React, { useState, useEffect } from "react";
-import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
-import contactImage from "../assets/Contact.svg";
+const NAV = [
+  { id: "menu", label: "Menu" },
+  { id: "about", label: "About Us" },
+  { id: "reviews", label: "Reviews" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Header() {
   const navigate = useNavigate();
-  const location = useLocation();
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Page marinappudu menu close avvali
-  // Only scroll to top if navigating to a different route (not home page sections)
+  // Scroll to top when moving to a different route
   useEffect(() => {
-    setMenuOpen(false);
-    // Only scroll to top if navigating between different routes (not home page)
-    if (location.pathname !== "/") {
-      window.scrollTo(0, 0);
-    }
-  }, [location]);
+    if (pathname !== "/") window.scrollTo(0, 0);
+  }, [pathname]);
 
-  const handleNavClick = () => {
+  // Add a shadow once the page is scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const goTo = (id) => {
     setMenuOpen(false);
+    scrollToSection(id, { navigate, pathname });
   };
 
-  // Scroll to section on home page, or navigate to home then scroll
-  const handleSectionClick = (sectionId) => {
-    if (location.pathname === "/") {
-      // On home page, just scroll
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    } else {
-      // On other pages, navigate to home first
-      navigate("/");
-      // Wait for navigation, then scroll
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 100);
-    }
+  const goHome = () => {
     setMenuOpen(false);
+    if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <header className="site-header">
-      <div className="container-max relative">
-        <div className="flex items-center justify-between px-4 sm:px-6 py-4">
-
-          {/* ================= LOGO ================= */}
-          <Link to="/" className="flex items-center space-x-3 flex-shrink min-w-0" onClick={handleNavClick}>
-            <div className="om-logo flex-shrink-0">
-              <span className="om-symbol">ॐ</span>
-            </div>
-
-            <div className="flex-shrink min-w-0">
-              <h1 className="text-lg sm:text-xl font-playfair font-bold text-[#7a0d14] tracking-tight">
-                SRIVATSASA &amp; KOUNDINYA CATERERS
-              </h1>
-              <p className="text-xs text-gray-600 mt-0.5 font-inter">
-                100% Pure Vegetarian
-              </p>
-            </div>
-          </Link>
-
-          {/* ================= DESKTOP NAV ================= */}
-          <nav className="hidden md:flex items-center space-x-6">
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) =>
-                `text-sm font-medium pb-1 transition ${
-                  isActive
-                    ? "text-[#7a0d14] border-b-2 border-[#b97a20]"
-                    : "text-gray-700 hover:text-[#7a0d14]"
-                }`
-              }
-            >
-              Home
-            </NavLink>
-            <button
-              onClick={() => handleSectionClick("menu")}
-              className="text-sm font-medium pb-1 transition text-gray-700 hover:text-[#7a0d14]"
-            >
-              Menu
-            </button>
-            <button
-              onClick={() => handleSectionClick("about")}
-              className="text-sm font-medium pb-1 transition text-gray-700 hover:text-[#7a0d14]"
-            >
-              About Us
-            </button>
-            <button
-              onClick={() => handleSectionClick("reviews")}
-              className="text-sm font-medium pb-1 transition text-gray-700 hover:text-[#7a0d14]"
-            >
-              Reviews
-            </button>
-            <button
-              onClick={() => handleSectionClick("contact")}
-              className="text-sm font-medium pb-1 transition text-gray-700 hover:text-[#7a0d14]"
-            >
-              Contact
-            </button>
-          </nav>
-
-          {/* ================= DESKTOP CTA ================= */}
-          <div className="hidden md:block">
-            <button
-              className="header-book-btn"
-              onClick={() => handleSectionClick("contact")}
-            >
-              <span>Enquire Now</span>
-              <img
-                src={contactImage}
-                alt="Phone"
-                style={{
-                  width: "16px",
-                  height: "16px",
-                  filter: "brightness(0) invert(1)",
-                  marginLeft: "4px",
-                }}
-              />
-            </button>
-          </div>
-
-          {/* ================= MOBILE HAMBURGER ================= */}
-          <button
-            className={`md:hidden hamburger-btn flex-shrink-0 ${menuOpen ? 'active' : ''}`}
-            aria-label="Toggle Menu"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+    <header className={`hdr ${scrolled ? "is-scrolled" : ""}`}>
+      {/* Top strip */}
+      <div className="hdr__strip">
+        <div className="wrap hdr__strip-inner">
+          <span className="hdr__strip-item">
+            <LeafIcon /> {BUSINESS.tagline} · Since {BUSINESS.since}
+          </span>
+          <span className="hdr__strip-contact">
+            <a href={BUSINESS.phones[0].href}>
+              <PhoneIcon /> {BUSINESS.phones[0].display}
+            </a>
+            <a href={`mailto:${BUSINESS.email}`}>
+              <MailIcon /> {BUSINESS.email}
+            </a>
+          </span>
         </div>
+      </div>
 
-        {/* ================= MOBILE MENU (Floating Box) ================= */}
-        {menuOpen && (
-          <div className="mobile-menu md:hidden">
-            <NavLink 
-              to="/" 
-              onClick={() => {
-                setMenuOpen(false);
-                if (location.pathname !== "/") {
-                  navigate("/");
-                }
-              }}
-            >
-              Home
-            </NavLink>
-            <button 
-              onClick={() => {
-                setMenuOpen(false);
-                if (location.pathname === "/") {
-                  handleSectionClick("menu");
-                } else {
-                  navigate("/menu");
-                }
-              }}
-            >
-              Menu
+      {/* Main bar */}
+      <div className="wrap hdr__bar">
+        <Link to="/" className="hdr__brand" onClick={goHome}>
+          <img src={skcLogo} alt="" className="hdr__logo" />
+          <span className="hdr__brand-text">
+            <span className="hdr__name">
+              Srivatsasa &amp; Koundinya <span>Caterers</span>
+            </span>
+            <span className="hdr__tag">{BUSINESS.tagline}</span>
+          </span>
+        </Link>
+
+        <nav className="hdr__nav" aria-label="Main">
+          <Link
+            to="/"
+            onClick={goHome}
+            className={`hdr__link ${pathname === "/" ? "is-active" : ""}`}
+          >
+            Home
+          </Link>
+          {NAV.map((n) => (
+            <button key={n.id} type="button" className="hdr__link" onClick={() => goTo(n.id)}>
+              {n.label}
             </button>
-            <button 
-              onClick={() => {
-                setMenuOpen(false);
-                if (location.pathname === "/") {
-                  handleSectionClick("about");
-                } else {
-                  navigate("/about");
-                }
-              }}
+          ))}
+        </nav>
+
+        <button type="button" className="btn btn--primary hdr__cta" onClick={() => goTo("contact")}>
+          Enquire Now <PhoneIcon />
+        </button>
+
+        <button
+          type="button"
+          className="hdr__toggle"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
+      </div>
+
+      {/* Mobile drawer */}
+      <div className={`hdr__drawer ${menuOpen ? "is-open" : ""}`}>
+        <div className="wrap hdr__drawer-inner">
+          <Link to="/" onClick={goHome} className="hdr__drawer-link">
+            Home
+          </Link>
+          {NAV.map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              className="hdr__drawer-link"
+              onClick={() => goTo(n.id)}
             >
-              About Us
+              {n.label}
             </button>
-            <button 
-              onClick={() => {
-                setMenuOpen(false);
-                if (location.pathname === "/") {
-                  handleSectionClick("reviews");
-                } else {
-                  navigate("/reviews");
-                }
-              }}
-            >
-              Reviews
-            </button>
-            <button 
-              onClick={() => {
-                setMenuOpen(false);
-                if (location.pathname === "/") {
-                  handleSectionClick("contact");
-                } else {
-                  navigate("/contact");
-                }
-              }}
-            >
-              Contact
-            </button>
-          </div>
-        )}
+          ))}
+          <a href={BUSINESS.phones[0].href} className="btn btn--primary hdr__drawer-cta">
+            <PhoneIcon /> Call {BUSINESS.phones[0].display}
+          </a>
+        </div>
       </div>
     </header>
   );
