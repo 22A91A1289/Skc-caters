@@ -1,6 +1,7 @@
 import React from "react";
 import founderImage from "../assets/founder.jpg";
 import SectionHeading from "./ui/SectionHeading.jsx";
+import CountUp from "./ui/CountUp.jsx";
 import { FlameIcon, LeafIcon, HeartIcon, CheckIcon, QuoteIcon } from "./ui/Icons.jsx";
 import "./Heritage.css";
 
@@ -37,9 +38,9 @@ export default function Heritage() {
         <SectionHeading eyebrow="Our Foundation" title="Heritage & Values" />
 
         {/* Founder story */}
-        <div className="hg-story">
+        <div className="hg-story" data-reveal>
           <figure className="hg-photo">
-            <div className="hg-photo__arch">
+            <div className="hg-photo__arch" data-reveal="wipe">
               <img src={founderImage} alt="Telidevara Rajendra Prasad, founder" loading="lazy" />
             </div>
             <figcaption className="hg-photo__since">
@@ -77,10 +78,10 @@ export default function Heritage() {
 
         {/* Values */}
         <div className="hg-values">
-          {VALUES.map((v) => {
+          {VALUES.map((v, idx) => {
             const Icon = v.icon;
             return (
-              <article key={v.title} className="hg-value">
+              <article key={v.title} className="hg-value" data-reveal data-reveal-delay={idx * 0.12}>
                 <span className="hg-value__icon">
                   <Icon />
                 </span>
@@ -97,7 +98,7 @@ export default function Heritage() {
         <div className="wrap hg-stats__inner">
           {STATS.map((s) => (
             <div key={s.label} className="hg-stat">
-              <strong>{s.value}</strong>
+              <strong><CountUp value={s.value} /></strong>
               <span>{s.label}</span>
             </div>
           ))}

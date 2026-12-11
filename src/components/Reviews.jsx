@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import maleAvatar from "../assets/male.jpg";
 import femaleAvatar from "../assets/female.jpg";
-import { getCachedData, setCachedData } from "../utils/cache.js";
+import { readCache, setCachedData } from "../utils/cache.js";
+import reviewsSnapshot from "../data/reviewsSnapshot.json";
 import SectionHeading from "./ui/SectionHeading.jsx";
 import { StarIcon, QuoteIcon } from "./ui/Icons.jsx";
 import "./Reviews.css";
@@ -24,52 +25,41 @@ const Stars = () => (
   </div>
 );
 
-const ReviewsSkeleton = () => (
-  <div className="rv-track">
-    {[1, 2, 3].map((i) => (
-      <div key={i} className="rv-card rv-card--skeleton">
-        <div className="shimmer rv-sk rv-sk--stars" />
-        <div className="shimmer rv-sk" />
-        <div className="shimmer rv-sk" />
-        <div className="shimmer rv-sk rv-sk--short" />
-        <div className="rv-card__by">
-          <div className="shimmer rv-sk--avatar" />
-          <div className="shimmer rv-sk rv-sk--name" />
-        </div>
-      </div>
-    ))}
-  </div>
-);
+const formatReviews = (data) =>
+  data
+    .filter((r) => r.approved === true && REVIEW_ORDER.includes(r.name))
+    .sort((a, b) => REVIEW_ORDER.indexOf(a.name) - REVIEW_ORDER.indexOf(b.name))
+    .map((r) => ({
+      name: r.name,
+      role: r.role,
+      quote: r.quote,
+      date: r.eventDate,
+      avatar: r.gender === "female" ? femaleAvatar : maleAvatar,
+    }));
 
 export default function Reviews() {
-  const [cached] = useState(() => getCachedData("reviews"));
-  const [testimonials, setTestimonials] = useState(cached || []);
-  const [loading, setLoading] = useState(!cached);
+  // Show reviews instantly, refresh from the server in the background
+  const [testimonials, setTestimonials] = useState(
+    () => readCache("reviews") || formatReviews(reviewsSnapshot)
+  );
   const [active, setActive] = useState(0);
   const trackRef = useRef(null);
 
   useEffect(() => {
-    if (cached) return;
-
-    fetch("https://skc-backend-1ax0.onrender.com/api/reviews")
-      .then((res) => res.json())
+    const ctrl = new AbortController();
+    fetch("https://skc-backend-1ax0.onrender.com/api/reviews", { signal: ctrl.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((data) => {
-        const formatted = data
-          .filter((r) => r.approved === true && REVIEW_ORDER.includes(r.name))
-          .sort((a, b) => REVIEW_ORDER.indexOf(a.name) - REVIEW_ORDER.indexOf(b.name))
-          .map((r) => ({
-            name: r.name,
-            role: r.role,
-            quote: r.quote,
-            date: r.eventDate,
-            avatar: r.gender === "female" ? femaleAvatar : maleAvatar,
-          }));
+        const formatted = formatReviews(data);
+        if (formatted.length === 0) return;
         setTestimonials(formatted);
         setCachedData("reviews", formatted);
       })
-      .catch((err) => console.error("Reviews fetch failed", err))
-      .finally(() => setLoading(false));
-  }, [cached]);
+      .catch((err) => {
+        if (err?.name !== "AbortError") console.error("Reviews refresh failed", err);
+      });
+    return () => ctrl.abort();
+  }, []);
 
   /* Mobile carousel: keep the dots in sync with the swiped card */
   const onTrackScroll = () => {
@@ -94,11 +84,9 @@ export default function Reviews() {
           lead="Words of appreciation from families who experienced our authentic food."
         />
 
-        {loading ? (
-          <ReviewsSkeleton />
-        ) : testimonials.length > 0 ? (
+        {testimonials.length > 0 ? (
           <>
-            <div className="rv-track" ref={trackRef} onScroll={onTrackScroll}>
+            <div className="rv-track" data-reveal ref={trackRef} onScroll={onTrackScroll}>
               {testimonials.map((t, idx) => (
                 <article key={t.name + idx} className="rv-card">
                   <QuoteIcon className="rv-card__mark" />

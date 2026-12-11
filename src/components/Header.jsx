@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import skcLogo from "../assets/skc-logo.png";
 import { BUSINESS, scrollToSection } from "../data/site.js";
-import { PhoneIcon, MenuIcon, CloseIcon, LeafIcon, MailIcon } from "./ui/Icons.jsx";
+import { scrollToTarget } from "../utils/useCinema.js";
+import { PhoneIcon, MenuIcon, CloseIcon, LeafIcon, MailIcon, ArrowRightIcon } from "./ui/Icons.jsx";
 import "./Header.css";
 
 const NAV = [
@@ -17,10 +18,26 @@ export default function Header() {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const hdrRef = useRef(null);
+
+  // Publish the header's height so full-screen sections can sit just below it
+  useEffect(() => {
+    const el = hdrRef.current;
+    if (!el) return undefined;
+    const set = () =>
+      document.documentElement.style.setProperty("--header-total", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Scroll to top when moving to a different route
   useEffect(() => {
-    if (pathname !== "/") window.scrollTo(0, 0);
+    if (pathname !== "/") {
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+    }
   }, [pathname]);
 
   // Add a shadow once the page is scrolled
@@ -38,11 +55,11 @@ export default function Header() {
 
   const goHome = () => {
     setMenuOpen(false);
-    if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+    if (pathname === "/") scrollToTarget(0);
   };
 
   return (
-    <header className={`hdr ${scrolled ? "is-scrolled" : ""}`}>
+    <header ref={hdrRef} className={`hdr ${scrolled ? "is-scrolled" : ""}`}>
       {/* Top strip */}
       <div className="hdr__strip">
         <div className="wrap hdr__strip-inner">
@@ -87,9 +104,9 @@ export default function Header() {
           ))}
         </nav>
 
-        <button type="button" className="btn btn--primary hdr__cta" onClick={() => goTo("contact")}>
-          Enquire Now <PhoneIcon />
-        </button>
+        <Link to="/booking" className="btn btn--gold btn--shine hdr__cta" onClick={() => setMenuOpen(false)}>
+          Book Now <ArrowRightIcon />
+        </Link>
 
         <button
           type="button"
@@ -118,7 +135,10 @@ export default function Header() {
               {n.label}
             </button>
           ))}
-          <a href={BUSINESS.phones[0].href} className="btn btn--primary hdr__drawer-cta">
+          <Link to="/booking" className="btn btn--gold hdr__drawer-cta" onClick={() => setMenuOpen(false)}>
+            Book Your Feast <ArrowRightIcon />
+          </Link>
+          <a href={BUSINESS.phones[0].href} className="btn btn--outline hdr__drawer-cta">
             <PhoneIcon /> Call {BUSINESS.phones[0].display}
           </a>
         </div>

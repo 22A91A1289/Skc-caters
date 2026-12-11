@@ -1,0 +1,80 @@
+[
+ {
+  "_id": "69544ae63241c94ff29b3843",
+  "name": "Srinivasa Rao",
+  "role": "Corporate Event, Visakhapatnam",
+  "quote": "We wanted to showcase authentic Telugu cuisine at our company's cultural day. The team not only provided excellent food but also explained the significance of each dish. It was educational and delicious!",
+  "rating": 5,
+  "eventDate": "December 2023",
+  "gender": "male",
+  "approved": true,
+  "createdAt": "2025-12-30T21:57:58.943Z",
+  "updatedAt": "2025-12-30T22:03:04.355Z",
+  "__v": 0
+ },
+ {
+  "_id": "69544ac73241c94ff29b3841",
+  "name": "Padmavathi Devi",
+  "role": "Shastipoorthi Host, Kakinada",
+  "quote": "My husband's 60th birthday celebration was made special by this wonderful catering service. The traditional menu, flavors, and taste transported us back to our childhood. Every guest asked for their contact!",
+  "rating": 5,
+  "eventDate": "January 2024",
+  "gender": "female",
+  "approved": true,
+  "createdAt": "2025-12-30T21:57:27.644Z",
+  "updatedAt": "2025-12-30T22:02:42.673Z",
+  "__v": 0
+ },
+ {
+  "_id": "69544ab33241c94ff29b383f",
+  "name": "Venkata Subramanyam",
+  "role": "Temple Trustee, Tirupati",
+  "quote": "For our temple's annual Brahmotsavam, we needed pure satvik fare that understood the sanctity of temple food. This team delivered perfectly! The Prasadam quality and taste were divine. Will definitely engage them again.",
+  "rating": 5,
+  "eventDate": "February 2024",
+  "gender": "male",
+  "approved": true,
+  "createdAt": "2025-12-30T21:57:07.822Z",
+  "updatedAt": "2025-12-30T22:02:16.655Z",
+  "__v": 0
+ },
+ {
+  "_id": "69544a923241c94ff29b383d",
+  "name": "Saraswati Sharma",
+  "role": "Festool Host, Hyderabad",
+  "quote": "We hired them for our Sathyanarayana Vratham and community Ugadi celebration. The variety of dishes, authentic taste, and professional service exceeded all expectations. The Gongura Pachadi was the best I've ever had!",
+  "rating": 5,
+  "eventDate": "March 2024",
+  "gender": "female",
+  "approved": true,
+  "createdAt": "2025-12-30T21:56:34.114Z",
+  "updatedAt": "2025-12-30T22:01:49.733Z",
+  "__v": 0
+ },
+ {
+  "_id": "69544a833241c94ff29b383b",
+  "name": "Rama Krishna Murthy",
+  "role": "Upanayanam Host, Guntur",
+  "quote": "Exceptional service and truly authentic preparations! The team maintained all ritual purity standards for my son's Upanayanam. The Prasadam was divine, and the main feast was outstanding. Highly recommended for traditional ceremonies.",
+  "rating": 5,
+  "eventDate": "April 2024",
+  "gender": "male",
+  "approved": true,
+  "createdAt": "2025-12-30T21:56:19.953Z",
+  "updatedAt": "2025-12-30T22:01:29.648Z",
+  "__v": 0
+ },
+ {
+  "_id": "69544a6e3241c94ff29b3839",
+  "name": "Lakshmi Devi",
+  "role": "Wedding Host, Vijayawada",
+  "quote": "The food reminded me of my grandmother's cooking! Every dish was prepared with such devotion and authenticity. Our guests couldn't stop praising the Pulihora and Bobbatlu. Thank you for making our daughter's wedding so memorable!",
+  "rating": 5,
+  "eventDate": "June 2024",
+  "gender": "female",
+  "approved": true,
+  "createdAt": "2025-12-30T21:55:58.140Z",
+  "updatedAt": "2025-12-30T22:01:04.885Z",
+  "__v": 0
+ }
+]

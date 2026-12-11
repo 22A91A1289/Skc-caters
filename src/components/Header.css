@@ -238,7 +238,7 @@
   }
 
   .hdr__drawer.is-open {
-    max-height: 420px;
+    max-height: 520px;
     border-top: 1px solid var(--line);
   }
 

@@ -33,3 +33,20 @@ export const setCachedData = (key, data) => {
     console.error("Cache write error:", err);
   }
 };
+
+/* Last saved copy regardless of age, for showing something instantly
+   while fresh data loads in the background. */
+export const readCache = (key) => {
+  try {
+    const cached = localStorage.getItem(key);
+    return cached ? JSON.parse(cached).data : null;
+  } catch {
+    return null;
+  }
+};
+
+/* Ask Cloudinary for a resized, auto-format/quality version of an image */
+export const optimizeImage = (url, width = 800) =>
+  typeof url === "string" && url.includes("res.cloudinary.com") && url.includes("/upload/")
+    ? url.replace("/upload/", `/upload/f_auto,q_auto,w_${width}/`)
+    : url;

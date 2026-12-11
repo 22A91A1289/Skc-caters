@@ -1,0 +1,317 @@
+[
+ {
+  "_id": "6952e4038ee2e44f978bbc6d",
+  "name": "Sweets & Starters",
+  "items": [
+   {
+    "_id": "6952e6628ee2e44f978bbc76",
+    "name": "Kaju Burfee",
+    "isVeg": true
+   },
+   {
+    "_id": "6952e9c08ee2e44f978bbc78",
+    "name": "Bobbatlu",
+    "isVeg": true
+   },
+   {
+    "_id": "6952e9d08ee2e44f978bbc7a",
+    "name": "Veg Manchuria",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f8638ee2e44f978bbced",
+    "name": "Kakinada Khaja",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f8638ee2e44f978bbcee",
+    "name": "Spring Roll",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767107657/menu-categories/hydqqreczx5aag5ku8ke.jpg"
+ },
+ {
+  "_id": "6952ec848ee2e44f978bbcbd",
+  "name": "Snacks",
+  "items": [
+   {
+    "_id": "6952f71b8ee2e44f978bbce4",
+    "name": "Mixture",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f71b8ee2e44f978bbce5",
+    "name": "Kaara Bundhi",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f71b8ee2e44f978bbce6",
+    "name": "Janthikalu",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f71b8ee2e44f978bbce7",
+    "name": "Murukulu",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767107124/menu-categories/hbrgmz5iegdgxwlgj5oz.jpg"
+ },
+ {
+  "_id": "6952efe78ee2e44f978bbcbf",
+  "name": "Breakfast",
+  "items": [
+   {
+    "_id": "6952f0eb8ee2e44f978bbcc8",
+    "name": "Regular Idli",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f1ef8ee2e44f978bbccc",
+    "name": "Dosa",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f2508ee2e44f978bbcce",
+    "name": "Sambar Wada",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f3678ee2e44f978bbcd0",
+    "name": "Upma",
+    "isVeg": true
+   },
+   {
+    "_id": "6952f5a28ee2e44f978bbcde",
+    "name": "Mysore Bajji",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767108150/menu-categories/uckvypvruxherkwwalqc.jpg"
+ },
+ {
+  "_id": "6952fa118ee2e44f978bbcf2",
+  "name": "South Indian Curry",
+  "items": [
+   {
+    "_id": "6952ffcf8ee2e44f978bbcfb",
+    "name": "Gutthi Vankaaya Curry",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbcfc",
+    "name": "Aalu Tomato Curry",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbcfd",
+    "name": "Chikkudukaaya Tomato Curry",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbcfe",
+    "name": "Beerakaaya Sanagapappu Curry",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbcff",
+    "name": "Tomato Mulakkaaya Curry",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767108262/menu-categories/dvoisq4zzkyngut2mm7s.jpg"
+ },
+ {
+  "_id": "6952fa118ee2e44f978bbcf3",
+  "name": "North Indian Dishes",
+  "items": [
+   {
+    "_id": "6952ffcf8ee2e44f978bbd00",
+    "name": "Paneer Butter Masala",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbd01",
+    "name": "Aalu Mutter",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbd02",
+    "name": "Mixed Veg Kurma",
+    "isVeg": true
+   },
+   {
+    "_id": "695300b48ee2e44f978bbd08",
+    "name": "Baby Corn Masala",
+    "isVeg": true
+   },
+   {
+    "_id": "695301588ee2e44f978bbd0a",
+    "name": "Tomato Kaju Kurma",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767108347/menu-categories/jbbd8jgcrz7qsy1n8gjo.jpg"
+ },
+ {
+  "_id": "6952fa118ee2e44f978bbcf4",
+  "name": "Sweets",
+  "items": [
+   {
+    "_id": "695302e08ee2e44f978bbd14",
+    "name": "Kaju Burfee",
+    "isVeg": true
+   },
+   {
+    "_id": "695302e08ee2e44f978bbd15",
+    "name": "Bobbatlu",
+    "isVeg": true
+   },
+   {
+    "_id": "695302e08ee2e44f978bbd16",
+    "name": "Kakinada Khaja",
+    "isVeg": true
+   },
+   {
+    "_id": "695302e08ee2e44f978bbd17",
+    "name": "Poornam Burelu",
+    "isVeg": true
+   },
+   {
+    "_id": "695302e08ee2e44f978bbd18",
+    "name": "Semiya Payasam",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767107840/menu-categories/zypityonygikujwyjni2.jpg"
+ },
+ {
+  "_id": "6952fa118ee2e44f978bbcf5",
+  "name": "Dal & Fry Items",
+  "items": [
+   {
+    "_id": "6953028a8ee2e44f978bbd0e",
+    "name": "Tomato Pappu",
+    "isVeg": true
+   },
+   {
+    "_id": "6953028a8ee2e44f978bbd0f",
+    "name": "Thotakura Pappu",
+    "isVeg": true
+   },
+   {
+    "_id": "6953028a8ee2e44f978bbd10",
+    "name": "Mudda Pappu",
+    "isVeg": true
+   },
+   {
+    "_id": "6953028a8ee2e44f978bbd11",
+    "name": "Aalu Fry",
+    "isVeg": true
+   },
+   {
+    "_id": "6953028a8ee2e44f978bbd12",
+    "name": "Vankaaya Pakoda",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767120700/menu-categories/hq4itlbf3rojxddnsinu.jpg"
+ },
+ {
+  "_id": "6952fa118ee2e44f978bbcf6",
+  "name": "Flavored Rice",
+  "items": [
+   {
+    "_id": "6952ffcf8ee2e44f978bbd05",
+    "name": "Veg Biryani",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbd06",
+    "name": "Pulihora",
+    "isVeg": true
+   },
+   {
+    "_id": "6953036b8ee2e44f978bbd1a",
+    "name": "Coconut Rice",
+    "isVeg": true
+   },
+   {
+    "_id": "6953036b8ee2e44f978bbd1b",
+    "name": "Tomato Rice",
+    "isVeg": true
+   },
+   {
+    "_id": "6953036b8ee2e44f978bbd1c",
+    "name": "Jeera Rice",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767120749/menu-categories/ke67x8huzsrwvkhl3tgz.jpg"
+ },
+ {
+  "_id": "6952fa118ee2e44f978bbcf7",
+  "name": "Saree",
+  "items": [
+   {
+    "_id": "6952ffcf8ee2e44f978bbd03",
+    "name": "Sunnundalu",
+    "isVeg": true
+   },
+   {
+    "_id": "6952ffcf8ee2e44f978bbd04",
+    "name": "Laddu",
+    "isVeg": true
+   },
+   {
+    "_id": "6953039a8ee2e44f978bbd1e",
+    "name": "Kajjikaayalu",
+    "isVeg": true
+   },
+   {
+    "_id": "6953039a8ee2e44f978bbd1f",
+    "name": "Ariselu",
+    "isVeg": true
+   },
+   {
+    "_id": "6953039a8ee2e44f978bbd20",
+    "name": "Mysorepak",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767120807/menu-categories/ptcys6gt6xbcletge7vc.jpg"
+ },
+ {
+  "_id": "69541c4ea9b237d615889f9d",
+  "name": "Dal & Hot Items",
+  "items": [
+   {
+    "_id": "69541d66a9b237d615889fa1",
+    "name": "Tomato Pappu",
+    "isVeg": true
+   },
+   {
+    "_id": "69541d66a9b237d615889fa2",
+    "name": "Thotakura Pappu",
+    "isVeg": true
+   },
+   {
+    "_id": "69541d66a9b237d615889fa3",
+    "name": "Mudda Pappu",
+    "isVeg": true
+   },
+   {
+    "_id": "69541d66a9b237d615889fa4",
+    "name": "Aratikaya Bajji",
+    "isVeg": true
+   },
+   {
+    "_id": "69541d66a9b237d615889fa5",
+    "name": "Mirchi Bajji",
+    "isVeg": true
+   }
+  ],
+  "image": "https://res.cloudinary.com/dtrvsra0k/image/upload/v1767120851/menu-categories/p2olf6iwlya4pamzwjwg.jpg"
+ }
+]
