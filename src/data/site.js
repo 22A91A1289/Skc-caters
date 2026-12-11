@@ -43,14 +43,20 @@ export const SOCIALS = [
   },
 ];
 
+import { scrollToTarget } from "../utils/useCinema.js";
+
 /* Scroll to a home-page section; if we're on another route, go home first. */
 export const scrollToSection = (id, { navigate, pathname }) => {
-  const go = () =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const go = () => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const header = document.querySelector(".hdr")?.offsetHeight || 0;
+    scrollToTarget(el, -header);
+  };
   if (pathname === "/") {
     go();
   } else {
     navigate("/");
-    setTimeout(go, 120);
+    setTimeout(go, 450);
   }
 };

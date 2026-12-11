@@ -1,57 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { getCachedData, setCachedData } from "../utils/cache.js";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { optimizeImage } from "../utils/cache.js";
+import useMenuData from "../utils/useMenuData.js";
+import { MENUS, MENU_API, categoriesFor } from "../data/menus.js";
 import SectionHeading from "./ui/SectionHeading.jsx";
 import { CheckIcon, StarIcon, ArrowRightIcon } from "./ui/Icons.jsx";
 import "./Menu.css";
-
-const API_BASE = "https://skc-backend-1ax0.onrender.com/api/menu";
-
-/* Menu tabs, footer text and CTA label */
-const MENUS = {
-  standard: {
-    label: "Standard",
-    footer:
-      "Served with complementary Welcome Drinks, Soups, Rotis, Flavor Rice, Dal, Sambar/Rasam, Pickles, and Dessert.",
-  },
-  traditional: {
-    label: "Traditional",
-    footer:
-      "Served with complementary Hot Items (Bajji/Wada), Vegetable Curries, Sambar/Rasam, Pickles, Chutneys, Powders, White Rice, Curd & Ghee, and Ice Cream.",
-  },
-  economic: {
-    label: "Economic",
-    footer:
-      "Served with complementary Sweets, Rotis, Flavor Rice, Vegetable Fry, Sambar/Rasam, Pickles, Chutneys, Powders, White Rice Staples, Ice Cream, and Pan.",
-  },
-};
-
-/* Which categories show for each menu, in order */
-const CATEGORY_ORDER = {
-  standard: [
-    "Sweets & Starters",
-    "Snacks",
-    "Breakfast",
-    "South Indian Curry",
-    "North Indian Dishes",
-    "Saree",
-  ],
-  traditional: [
-    "Flavored Rice",
-    "Snacks",
-    "Breakfast",
-    "Sweets",
-    "Dal & Fry Items",
-    "Saree",
-  ],
-  economic: [
-    "Dal & Hot Items",
-    "Snacks",
-    "Breakfast",
-    "South Indian Curry",
-    "North Indian Dishes",
-    "Saree",
-  ],
-};
 
 /* Same number of items on every card keeps the grid even */
 const ITEMS_PER_CARD = 5;
@@ -64,48 +18,13 @@ const CheckMark = () => (
 
 const Sparkle = () => <StarIcon className="skm-sparkle" />;
 
-const MenuSkeleton = () => (
-  <div className="skm-grid">
-    {[1, 2, 3, 4, 5, 6].map((i) => (
-      <div key={i} className="skm-card skm-card--skeleton">
-        <div className="skm-card__media shimmer" />
-        <div className="skm-card__body">
-          <div className="shimmer skm-line skm-line--title" />
-          {[1, 2, 3, 4].map((j) => (
-            <div key={j} className="shimmer skm-line" />
-          ))}
-        </div>
-      </div>
-    ))}
-  </div>
-);
-
 export default function Menu() {
   const [activeMenu, setActiveMenu] = useState("standard");
-  const [cached] = useState(() => getCachedData("menu"));
-  const [menu, setMenu] = useState(cached || []);
-  const [loading, setLoading] = useState(!cached);
-
-  useEffect(() => {
-    const fetchMenu = async () => {
-      if (cached) return;
-      try {
-        const res = await fetch(API_BASE);
-        const data = await res.json();
-        setMenu(data);
-        setCachedData("menu", data);
-      } catch (err) {
-        console.error("Menu fetch failed", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchMenu();
-  }, [cached]);
+  const menu = useMenuData();
 
   const openMenuPdf = async () => {
     try {
-      const res = await fetch(`${API_BASE}/pdf/${activeMenu}`);
+      const res = await fetch(`${MENU_API}/pdf/${activeMenu}`);
       const data = await res.json();
       if (data?.pdfUrl) {
         window.open(data.pdfUrl, "_blank", "noopener");
@@ -118,9 +37,7 @@ export default function Menu() {
   };
 
   const current = MENUS[activeMenu];
-  const categories = CATEGORY_ORDER[activeMenu]
-    .map((name) => menu.find((c) => c.name === name))
-    .filter(Boolean);
+  const categories = categoriesFor(menu, activeMenu);
 
   return (
     <section id="menu" className="skm">
@@ -151,23 +68,27 @@ export default function Menu() {
         </div>
 
         {/* Category cards */}
-        {loading ? (
-          <MenuSkeleton />
-        ) : categories.length === 0 ? (
+        {categories.length === 0 ? (
           <p className="skm-empty">
             Our menu is being updated. Please check back shortly or contact us
             for the full menu.
           </p>
         ) : (
           <div key={activeMenu} className="skm-grid">
-            {categories.map((category) => {
+            {categories.map((category, idx) => {
               const items = category.items || [];
               const shown = items.slice(0, ITEMS_PER_CARD);
               return (
-                <article key={category._id} className="skm-card">
+                <article
+                  key={category._id}
+                  className="skm-card"
+                  data-reveal="card"
+                  data-tilt
+                  data-reveal-delay={(idx % 3) * 0.14}
+                >
                   <div className="skm-card__media">
                     <img
-                      src={category.image}
+                      src={optimizeImage(category.image)}
                       alt={category.name}
                       loading="lazy"
                     />
@@ -205,7 +126,7 @@ export default function Menu() {
         )}
 
         {/* Complementary note + CTA */}
-        <div className="skm-note">
+        <div className="skm-note" data-reveal>
           <ul className="skm-note__list">
             <li>
               <Sparkle />
@@ -218,9 +139,14 @@ export default function Menu() {
               </span>
             </li>
           </ul>
-          <button type="button" className="btn btn--primary skm-cta" onClick={openMenuPdf}>
-            View Full {current.label} Menu <ArrowRightIcon />
-          </button>
+          <div className="skm-ctas">
+            <Link to={`/booking?package=${activeMenu}`} className="btn btn--gold">
+              Book the {current.label} Menu <ArrowRightIcon />
+            </Link>
+            <button type="button" className="btn btn--outline" onClick={openMenuPdf}>
+              View Full Menu (PDF)
+            </button>
+          </div>
         </div>
       </div>
     </section>

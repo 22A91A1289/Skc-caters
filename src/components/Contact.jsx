@@ -53,7 +53,7 @@ export default function Contact() {
 
         <div className="ct-grid">
           {/* Info card */}
-          <aside className="ct-info">
+          <aside className="ct-info" data-reveal>
             <h3 className="ct-info__title">Contact Information</h3>
 
             <ul className="ct-info__list">
@@ -110,7 +110,7 @@ export default function Contact() {
               Tell us about your occasion and guest count — we'll suggest the perfect menu.
             </p>
 
-            <form className="ct-form" onSubmit={handleSubmit}>
+            <form className="ct-form" data-reveal data-reveal-delay="0.12" onSubmit={handleSubmit}>
               {FIELDS.map((f) => (
                 <label key={f.name} className="ct-field">
                   <span className="ct-field__label">

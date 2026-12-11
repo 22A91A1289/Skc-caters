@@ -9,10 +9,20 @@ import Menu from "./components/Menu";
 import Reviews from "./components/Reviews";
 import Heritage from "./components/Heritage";
 import Contact from "./components/Contact";
+import Booking from "./components/Booking";
+import useReveal from "./utils/useReveal.js";
+import useCinema from "./utils/useCinema.js";
+import { IntroCurtain, RouteCurtain, ScrollProgress } from "./components/Cinema.jsx";
 
 export default function App() {
+  useReveal();
+  useCinema();
+
   return (
     <div className="app-shell">
+      <IntroCurtain />
+      <RouteCurtain />
+      <ScrollProgress />
       {/* Header - Shows on all pages */}
       <Header />
 
@@ -68,6 +78,7 @@ export default function App() {
         <Route path="/about" element={<Heritage />} />
         <Route path="/heritage" element={<Heritage />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/booking" element={<Booking />} />
       </Routes>
       </main>
 
